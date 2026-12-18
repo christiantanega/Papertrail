@@ -1,0 +1,68 @@
+* { box-sizing:border-box }
+body {
+  --green:#146650; --sage:#b1c9bb; --rule:#dce3de;
+  margin:0; color:#182e27; background:#f2f5f2;
+  font:15px/1.45 "Segoe UI",Arial,sans-serif; font-variant-numeric:tabular-nums;
+}
+header,.brand,button,.line,.legend { display:flex; align-items:center; gap:10px }
+header { padding:18px max(4%, (100% - 1100px)/2); background:white; border-bottom:1px solid var(--rule) }
+.brand { margin-right:auto; font:bold 25px Georgia,serif; letter-spacing:-1px }
+a,button { font:600 14px "Segoe UI",sans-serif; color:var(--green); cursor:pointer }
+a { margin-right:14px; text-underline-offset:4px }
+button { border:1px solid #bacbc3; background:white; border-radius:7px; padding:11px 16px }
+button svg { width:18px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linejoin:round }
+#print { background:var(--green); color:white; border-color:var(--green) }
+button:hover { background:#eaf3ee }
+#print:hover { background:#104537 }
+main { width:min(960px,94%); margin:36px auto }
+article { background:white; border:1px solid var(--rule); border-radius:10px; padding:clamp(20px,5vw,58px); box-shadow:0 6px 20px #20392906 }
+[role=alert] { color:#923917 }
+.line { justify-content:space-between; flex-wrap:wrap }
+.label { color:var(--green); font:bold 12px monospace; letter-spacing:1.6px; text-transform:uppercase }
+#source { font-size:13px; color:#50685d; overflow-wrap:anywhere }
+h1 { font:normal clamp(34px,5vw,54px)/1.1 Georgia,serif; letter-spacing:-.035em; margin:12px 0 8px }
+#period,dt,.legend,th { color:#586960 }
+#period { margin:0; white-space:pre-wrap }
+dl { display:grid; grid-template-columns:repeat(4,1fr); padding:24px 0; margin:30px 0 36px; border-block:1px solid var(--rule) }
+dl div+div { padding-left:12%; border-left:1px solid var(--rule) }
+dt { font-size:14px }
+dd { margin:4px 0 0; font-size:clamp(22px,3vw,32px); font-weight:600; letter-spacing:-.035em; overflow-wrap:anywhere }
+#profit { color:var(--green) }
+h2 { margin:0; font-size:20px; letter-spacing:-.025em }
+.legend { font-size:13px; gap:18px }
+.legend span:before,i { background:var(--green); border-radius:3px }
+.legend span:before { content:""; display:inline-block; width:11px; height:11px; margin-right:7px }
+.legend span+span:before,i+i { background:var(--sage) }
+#chart { display:flex; position:relative; margin:32px 0 50px 74px; height:195px }
+.tick { position:absolute; right:0; width:100%; border-bottom:1px solid var(--rule); text-indent:-74px; line-height:0 }
+.tick,.group:after { font-size:12px; color:#596b63 }
+.group { flex:1; display:flex; align-items:end; justify-content:center; gap:4%; position:relative }
+i { width:min(34%,32px); border-radius:4px 4px 0 0 }
+.group:after { content:attr(data-month); position:absolute; top:calc(100% + 9px) }
+#insight { background:#eff6f1; border-left:3px solid var(--green); padding:14px 18px; margin:0 0 32px }
+.scroll { overflow:auto }
+table { width:100%; border-collapse:collapse; text-align:right; white-space:nowrap; margin-top:10px }
+td,th { border-bottom:1px solid var(--rule); padding:11px 0 11px 16px }
+th { font-size:13px }
+td:first-child,th:first-child { text-align:left; padding-left:0 }
+@media(max-width:760px) {
+  header { flex-wrap:wrap; justify-content:space-between }
+  a { margin:0; font-size:12px }
+  button { flex:auto; justify-content:center; padding:11px 6px }
+  main { margin:16px auto }
+  dl { grid-template-columns:1fr 1fr; row-gap:18px }
+  dl div:nth-child(odd) { padding:0; border:none }
+  #chart { margin-left:56px; height:155px }
+  .tick { text-indent:-56px; font-size:11px }
+  #chart:has(.group:nth-child(13)) .group:after { transform:rotate(-60deg); font-size:10px }
+}
+@media print {
+  header,[role=alert] { display:none }
+  body { print-color-adjust:exact; background:white; font-size:12px }
+  main,article { width:100%; margin:0; padding:0; border:none; box-shadow:none }
+  dl { grid-template-columns:repeat(4,1fr); padding:12px 0; margin:16px 0 }
+  dd { font-size:19px }
+  .scroll { overflow:visible }
+  td,th { padding-block:6px }
+  tr { break-inside:avoid }
+}

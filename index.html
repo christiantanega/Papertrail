@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Papertrail — Financial report generator</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="report.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg width="30" height="32" viewBox="0 0 30 32" aria-hidden="true">
+        <path fill="#146650" d="M0 9 21 0v7L0 16zm0 10 30-13v7L0 26zm10 5 20-8v7l-20 8z"/>
+      </svg>Papertrail
+    </div>
+    <a id="template" download="monthly-finances.csv">Download CSV template</a>
+    <input type="file" id="file" accept=".csv" hidden>
+    <button id="import">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>Import CSV
+    </button>
+    <button id="print">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg>Print / Save PDF
+    </button>
+  </header>
+  <main>
+    <p role="alert"></p>
+    <article>
+      <div class="line">
+        <span class="label">Business report</span>
+        <span id="source" role="status"></span>
+      </div>
+      <h1>Financial summary</h1>
+      <p id="period"></p>
+      <dl>
+        <div><dt>Total revenue</dt><dd id="revenue"></dd></div>
+        <div><dt>Total expenses</dt><dd id="expenses"></dd></div>
+        <div><dt>Net profit</dt><dd id="profit"></dd></div>
+        <div><dt>Profit margin</dt><dd id="margin"></dd></div>
+      </dl>
+      <div class="line">
+        <h2>Revenue vs. expenses</h2>
+        <div class="legend"><span>Revenue</span><span>Expenses</span></div>
+      </div>
+      <div id="chart" aria-hidden="true"></div>
+      <p id="insight"></p>
+      <h2>Monthly breakdown</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Month</th><th>Revenue</th><th>Expenses</th><th>Net profit</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
